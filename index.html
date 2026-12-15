@@ -1,14 +1,109 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fjordwide privacy notice</title>
-<style>body{margin:6vh auto;max-width:680px;padding:0 24px;font:17px/1.6 system-ui;color:#092342}h1{font: bold 34px Georgia}h2{font-size:21px;color:#116861;margin-top:2em}</style><main><h1>Privacy notice for Fjordwide - Ultrawide for YouTube</h1>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fjordwide adjusts fullscreen YouTube videos for ultrawide monitors. Try the interactive framing demo.">
+<title>Fjordwide — Ultrawide for YouTube</title>
+<link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#071727;--mint:#74ecde;--muted:#b3c8d9;--rule:#ffffff24}
+body{margin:0;background:var(--ink);color:#fafaf6;font:16px/1.6 system-ui,sans-serif}
+header,main,footer{width:min(1140px,92%);margin:auto}
+header,nav,.row,footer,.brand,.modes{display:flex;align-items:center;gap:24px}
+header,footer,.row{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid var(--rule)}
+a{color:inherit;text-underline-offset:5px}
+nav a,.brand{text-decoration:none}
+a:hover{color:var(--mint)}
+.brand{font:bold 27px Georgia;gap:10px}
+nav,footer{font-size:14px;color:var(--muted)}
+.intro{text-align:center;padding:clamp(30px,5vw,66px) 0 32px}
+small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:650}
+h1,h2,p,figure{margin:0}
+h1,h2{font:normal clamp(43px,6.3vw,82px)/1.08 Georgia;letter-spacing:-.045em}
+h1{margin:14px 0 18px}em{color:var(--mint)}
+p{color:var(--muted)}.intro p{font-size:clamp(16px,1.5vw,20px);max-width:640px;margin:auto}
+figure{background:#0c2337;border:1px solid var(--rule);border-radius:18px;overflow:hidden;box-shadow:0 26px 60px #01081466}
+#screen{position:relative;aspect-ratio:21/9;overflow:hidden;background:black}
+#screen img{width:100%;height:100%;object-fit:cover;object-position:85% center;transition:transform .32s ease;display:block}
+#screen:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #fff1;pointer-events:none}
+figcaption{padding:16px 22px}
+.modes{gap:3px;background:#061622;padding:4px;border-radius:30px}
+button{cursor:pointer;border:0;background:none;color:var(--muted);padding:9px 19px;border-radius:30px;font:600 14px system-ui}
+button:hover{color:white}
+button[aria-pressed=true]{background:var(--mint);color:#062439}
+#note{font-size:14px}
+#adjust{padding:18px 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#adjust[hidden]{display:none}
+input{width:100%;accent-color:var(--mint);cursor:pointer}
+output{float:right;color:var(--mint)}
+section{margin:76px 0;display:grid;grid-template-columns:1fr 1fr;gap:8%}
+h2{font-size:clamp(34px,4vw,49px);margin:12px 0 20px}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--rule)}
+dd{margin:0}kbd{color:var(--mint);font:600 14px system-ui}
+details{border-top:1px solid var(--rule);padding:18px 0}summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px;max-width:750px}
+footer{margin-top:48px;padding:26px 0 36px;border-top:1px solid var(--rule);flex-wrap:wrap}
+@media(max-width:740px){nav{gap:14px}nav a:first-child{display:none}.brand{font-size:22px}header{padding:16px 0}section,#adjust{grid-template-columns:1fr;gap:20px}section{margin:44px 0}.row{flex-direction:column;gap:10px;text-align:center}figcaption{padding:12px}button{padding:8px 15px}footer{gap:12px}#note{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#screen img{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="./" class="brand"><img src="mark.svg" width="38" height="38" alt="">Fjordwide</a><nav><a href="#demo">Try it</a><a href="#keys">Shortcuts</a><a href="privacy.html">Privacy</a></nav></header>
+<main>
+<div class="intro"><small>Chrome extension for YouTube</small><h1>Let the view <em>fill the screen.</em></h1><p>Fjordwide detects black bars on widescreen videos and zooms to fit your ultrawide display without stretching the picture.</p></div>
+<figure id="demo">
+<div id="screen"><img src="fjord.png" alt="A hiker overlooking a Norwegian fjord at sunset" fetchpriority="high"></div>
+<figcaption>
+<div class="row"><small>21:9 demo</small>
+<div class="modes" role="group" aria-label="Demo framing"><button data-mode="off" aria-pressed="false">Off</button><button data-mode="auto" aria-pressed="true">Auto</button><button data-mode="custom" aria-pressed="false">Custom</button></div>
+<p id="note" aria-live="polite">Select Off to see the original bars.</p></div>
+<div id="adjust" hidden>
+<label>Zoom <output id="zval" for="zoom">140%</output><input id="zoom" type="range" min="100" max="200" value="140"></label>
+<label>Vertical offset <output id="oval" for="offset">0%</output><input id="offset" type="range" min="-100" max="100" value="0"></label>
+</div>
+</figcaption></figure>
+<section id="keys">
+<div><small>Fullscreen controls</small><h2>Keep watching.</h2><p>Click the wide-screen icon beside YouTube’s settings gear to change modes. Double-click it to turn Fjordwide off or restore your previous mode.</p></div>
+<dl><div><dt>Toggle Fjordwide</dt><dd><kbd>Shift + U</kbd></dd></div><div><dt>Zoom out or in</dt><dd><kbd>Shift + ← / →</kbd></dd></div><div><dt>Move up or down</dt><dd><kbd>Shift + ↑ / ↓</kbd></dd></div></dl>
+</section>
+<details><summary>When should I use Always fill?</summary><p>Auto leaves ordinary 16:9 videos alone. Always fill zooms every fullscreen video to the edges, which can crop the top and bottom. Use Custom to adjust the framing yourself.</p></details>
+<details><summary>Why are there still black bars?</summary><p>Auto works in fullscreen on displays at least twice as wide as they are tall. Dark scenes, subtitles and protected video can make detection difficult. Switch to Custom to zoom manually.</p></details>
+<details id="privacy"><summary>What does Fjordwide do with my data?</summary><p>The extension checks small video frames in memory on your device. It saves your preferences locally and sends no viewing data to us. <a href="privacy.html">Read the full privacy notice</a>.</p></details>
+<details><summary>Full privacy notice</summary><h3>Privacy notice for Fjordwide - Ultrawide for YouTube</h3>
 <p>This extension adjusts how fullscreen video appears on www.youtube.com. It runs locally in your browser.</p>
-<h2>Video and page access</h2>
+<h4>Video and page access</h4>
 <p>The extension finds the YouTube player and controls, checks playback and fullscreen state, and reads video dimensions and the current media source to detect video changes. Auto mode samples small video frames in memory to detect black bars. It does not save video frames, media URLs or viewing history. It listens for keyboard shortcuts locally and does not record keystrokes.</p>
-<h2>Settings</h2>
+<h4>Settings</h4>
 <p>Your selected mode, previous enabled mode, zoom and vertical offset are saved in local extension storage until you change them or remove the extension. Reset defaults returns these preferences to their initial values.</p>
-<h2>Sharing</h2>
+<h4>Sharing</h4>
 <p>The extension does not transmit this information to the publisher or third parties. It contains no analytics, advertising or tracking services. YouTube operates independently under its own privacy policy.</p>
-<h2>Contact</h2>
+<h4>Contact</h4>
 <p>For questions about this notice, use the publisher contact listed on the Chrome Web Store page for this extension.</p>
-<h2>Limited Use</h2>
+<h4>Limited Use</h4>
 <p>Fjordwide uses information from Chrome and YouTube solely to adjust video framing and remember your settings. Its use and transfer of information received from Google APIs complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. No information is sold, used for advertising or shared with third parties.</p>
-<a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store policies</a></main></html>
+<a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome Web Store policies</a></details></main>
+<footer><span>Fjordwide is independent and unaffiliated with YouTube or Google.</span><a href="privacy.html">Privacy policy</a></footer>
+<script>
+const get=id=>document.getElementById(id), image=document.querySelector('#screen img'),buttons=document.querySelectorAll('[data-mode]');
+let mode='auto';
+function render(){
+ const zoom=Number(get('zoom').value),offset=Number(get('offset').value);
+ const scale=mode==='auto'?1:16/21*(mode==='off'?1:zoom/100);
+ const shift=mode==='custom'?Math.max(0,zoom/100-1)*offset/2:0;
+ image.style.transform='translateY('+shift+'%) scale('+scale+')';
+ get('zval').value=zoom+'%';get('oval').value=offset+'%';
+}
+buttons.forEach(button=>button.onclick=()=>{
+ mode=button.dataset.mode;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ get('adjust').hidden=mode!=='custom';
+ get('note').textContent={auto:'Select Off to see the original bars.',off:'Select Auto to fill the screen.',custom:'Adjust the sliders to frame the view.'}[mode];
+ render();
+});
+get('adjust').oninput=render;
+</script>
+</body></html>
+
