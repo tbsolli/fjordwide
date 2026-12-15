@@ -20,6 +20,10 @@ a:hover{color:var(--mint)}
 .brand{font:bold 27px Georgia;gap:10px}
 nav,footer{font-size:14px;color:var(--muted)}
 .intro{text-align:center;padding:clamp(30px,5vw,66px) 0 32px}
+.install{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:12px 23px;border-radius:32px;background:var(--mint);color:#071727;font-weight:650;text-decoration:none}
+.install:hover,.install:focus-visible{background:#a6fff1;color:#071727}
+.install:after{content:"↗";font-size:19px;line-height:1}
+.availability{display:block;margin-top:8px;color:var(--muted);font-size:14px}
 small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:650}
 h1,h2,p,figure{margin:0}
 h1,h2{font:normal clamp(43px,6.3vw,82px)/1.08 Georgia;letter-spacing:-.045em}
@@ -53,7 +57,9 @@ footer{margin-top:48px;padding:26px 0 36px;border-top:1px solid var(--rule);flex
 <body>
 <header><a href="./" class="brand"><img src="mark.svg" width="38" height="38" alt="">Fjordwide</a><nav><a href="#demo">Try it</a><a href="#keys">Shortcuts</a><a href="privacy.html">Privacy</a></nav></header>
 <main>
-<div class="intro"><small>Chrome extension for YouTube</small><h1>Let the view <em>fill the screen.</em></h1><p>Fjordwide detects black bars on widescreen videos and zooms to fit your ultrawide display without stretching the picture.</p></div>
+<div class="intro"><small>Chrome extension for YouTube</small><h1>Let the view <em>fill the screen.</em></h1><p>Fjordwide detects black bars on widescreen videos and zooms to fit your ultrawide display without stretching the picture.</p>
+<a class="install" href="https://github.com/tbsolli/fjordwide-extension#install-from-source">Install from GitHub</a>
+<span class="availability">Free and open source · Manual installation</span></div>
 <figure id="demo">
 <div id="screen"><img src="fjord.png" alt="A hiker overlooking a Norwegian fjord at sunset" fetchpriority="high"></div>
 <figcaption>
