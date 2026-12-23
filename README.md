@@ -2,7 +2,9 @@
 
 **Fill your ultrawide display without stretching the picture.**
 
-[Try the interactive demo](https://tbsolli.github.io/fjordwide/) · [Install Fjordwide](https://github.com/tbsolli/fjordwide-extension#install-from-source) · [Privacy notice](https://tbsolli.github.io/fjordwide/privacy.html) · [All projects](https://tbsolli.github.io/)
+[Try the interactive demo](https://tbsolli.github.io/fjordwide/) · [Add to Chrome](https://chromewebstore.google.com/detail/fjordwide-ultrawide-for-y/cdjlmcpjjpecnjgpfeknbcgaohplaole) · [Privacy notice](https://tbsolli.github.io/fjordwide/privacy.html) · [All projects](https://tbsolli.github.io/)
+
+Install directly from the [Chrome Web Store](https://chromewebstore.google.com/detail/fjordwide-ultrawide-for-y/cdjlmcpjjpecnjgpfeknbcgaohplaole), or [install from source](https://github.com/tbsolli/fjordwide-extension#install-from-source) for development.
 
 This repository hosts the public website for Fjordwide, a Chrome extension for fullscreen YouTube playback. Compare original framing with Auto, then experiment with custom zoom and vertical offset in the demo.
 
